@@ -1,1741 +1,794 @@
 <!doctype html>
 <html lang="en">
- <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meriem - AI Research Portfolio</title>
-  <script src="/_sdk/element_sdk.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Meriem Jelassi is an AI researcher working on intelligent agents, LLM planning, and generative representation learning.">
+  <title>Meriem Jelassi | AI Research</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-        body {
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-            background: #FAFAFA;
-            color: #4A5568;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        /* Smooth Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes shimmer {
-            0% {
-                background-position: -200% 0;
-            }
-            100% {
-                background-position: 200% 0;
-            }
-        }
-        
-        /* Scroll Animations */
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-        
-        .animate-on-scroll.animated {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        .stagger-1 { transition-delay: 0.1s; }
-        .stagger-2 { transition-delay: 0.2s; }
-        .stagger-3 { transition-delay: 0.3s; }
-        .stagger-4 { transition-delay: 0.4s; }
-        .stagger-5 { transition-delay: 0.5s; }
-        
-        /* Advanced Background */
-        .elegant-gradient {
-            background: linear-gradient(135deg, #FAFAFA 0%, #F7FAFC 50%, #EDF2F7 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .elegant-gradient::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 20% 80%, rgba(160, 174, 192, 0.1) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(45, 55, 72, 0.05) 0%, transparent 50%);
-            pointer-events: none;
-        }
-        
-
-        
-        /* Clean Navigation */
-        .nav-link {
-            transition: all 0.3s ease;
-            position: relative;
-        }
-        
-        .nav-link:hover {
-            color: #A0AEC0;
-        }
-        
-        .nav-link.active {
-            color: #2D3748;
-            font-weight: 500;
-        }
-        
-        .nav-link.active::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: #A0AEC0;
-            border-radius: 1px;
-        }
-        
-        /* Clean Cards */
-        .card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 16px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-        }
-        
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
-            border-color: #A0AEC0;
-        }
-        
-        .card-content {
-            position: relative;
-            z-index: 1;
-        }
-        
-        /* Clean Buttons */
-        .btn-primary {
-            background: #2D3748;
-            color: #FFFFFF;
-            padding: 1rem 2rem;
-            border-radius: 12px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
-        
-        .btn-primary:hover {
-            background: #1A202C;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(45, 55, 72, 0.2);
-        }
-        
-        .btn-secondary {
-            background: transparent;
-            color: #4A5568;
-            padding: 1rem 2rem;
-            border: 2px solid #E2E8F0;
-            border-radius: 12px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
-        
-        .btn-secondary:hover {
-            border-color: #A0AEC0;
-            color: #2D3748;
-            background: #F7FAFC;
-            transform: translateY(-2px);
-        }
-        
-        /* Clean Form Inputs */
-        .form-input {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid #E2E8F0;
-            border-radius: 12px;
-            background: #FFFFFF;
-            color: #4A5568;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-        }
-        
-        .form-input:focus {
-            outline: none;
-            border-color: #A0AEC0;
-            box-shadow: 0 0 0 3px rgba(160, 174, 192, 0.1);
-        }
-        
-        /* Clean Tags */
-        .tag {
-            display: inline-block;
-            background: #F7FAFC;
-            color: #4A5568;
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.875rem;
-            margin: 0.25rem;
-            border: 1px solid #E2E8F0;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        
-        .tag:hover {
-            background: #EDF2F7;
-            border-color: #A0AEC0;
-        }
-        
-        /* Clean Timeline */
-        .timeline-line {
-            position: absolute;
-            left: 1.5rem;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: #E2E8F0;
-            border-radius: 1px;
-        }
-        
-        .timeline-dot {
-            position: absolute;
-            left: 0.875rem;
-            top: 1.5rem;
-            width: 12px;
-            height: 12px;
-            background: #A0AEC0;
-            border-radius: 50%;
-            border: 3px solid #FAFAFA;
-            box-shadow: 0 2px 8px rgba(160, 174, 192, 0.3);
-        }
-        
-        .timeline-item {
-            position: relative;
-            padding-left: 4rem;
-            margin-bottom: 3rem;
-        }
-        
-        /* Clean Social Icons */
-        .social-icon {
-            width: 48px;
-            height: 48px;
-            background: #F7FAFC;
-            border: 2px solid #E2E8F0;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            color: #718096;
-        }
-        
-        .social-icon:hover {
-            background: #EDF2F7;
-            border-color: #A0AEC0;
-            color: #2D3748;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        
-        /* Clean Section Titles */
-        .section-title {
-            color: #2D3748;
-            font-weight: 700;
-            margin-bottom: 3rem;
-            text-align: center;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 3px;
-            background: #A0AEC0;
-            border-radius: 2px;
-        }
-        
-        /* Clean Hero */
-        .hero-name {
-            color: #2D3748;
-        }
-        
-        /* Clean Metric Badges */
-        .metric-badge {
-            background: #F7FAFC;
-            border: 1px solid #E2E8F0;
-            border-radius: 8px;
-            padding: 0.5rem 1rem;
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: #2D3748;
-        }
-        
-        /* Clean Progress Bars */
-        .skill-bar {
-            width: 100%;
-            height: 6px;
-            background: #E2E8F0;
-            border-radius: 3px;
-            overflow: hidden;
-        }
-        
-        .skill-progress {
-            height: 100%;
-            background: #A0AEC0;
-            border-radius: 3px;
-            transition: width 1.5s ease;
-        }
-        
-        /* Parallax Effect */
-        .parallax-element {
-            transition: transform 0.1s ease-out;
-        }
-        
-        /* Loading Animation */
-        .loading-dots {
-            display: inline-block;
-        }
-        
-        .loading-dots::after {
-            content: '';
-            animation: loading 1.5s infinite;
-        }
-        
-        @keyframes loading {
-            0% { content: ''; }
-            25% { content: '.'; }
-            50% { content: '..'; }
-            75% { content: '...'; }
-            100% { content: ''; }
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .timeline-item {
-                padding-left: 3rem;
-            }
-            
-            .timeline-line {
-                left: 1rem;
-            }
-            
-            .timeline-dot {
-                left: 0.5rem;
-            }
-            
-            .floating-element {
-                display: none;
-            }
-        }
-        
-        /* Dark Mode Support */
-        @media (prefers-color-scheme: dark) {
-            .card {
-                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-            }
-        }
-    </style>
-  <style>@view-transition { navigation: auto; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
- </head>
- <body class="theme-dark"><!-- Navigation -->
-  <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm border-b border-gray-100 z-50">
-   <div class="max-w-6xl mx-auto px-6 py-4">
-    <div class="flex justify-between items-center">
-     <div id="nav-name" class="text-xl font-semibold text-gray-800">
-      Portfolio
-     </div>
-     <div class="hidden md:flex space-x-8"><a href="#about" class="nav-link text-gray-600">About</a> <a href="#projects" class="nav-link text-gray-600">Projects</a> <a href="#skills" class="nav-link text-gray-600">Skills</a> <a href="#education" class="nav-link text-gray-600">Education</a> <a href="#experience" class="nav-link text-gray-600">Experience</a> <a href="#contact" class="nav-link text-gray-600">Contact</a>
-     </div><button class="md:hidden text-gray-600" onclick="toggleMobileMenu()">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg></button>
-    </div>
-    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-100">
-     <div class="flex flex-col space-y-3 pt-4"><a href="#about" class="nav-link text-gray-600">About</a> <a href="#projects" class="nav-link text-gray-600">Projects</a> <a href="#skills" class="nav-link text-gray-600">Skills</a> <a href="#education" class="nav-link text-gray-600">Education</a> <a href="#experience" class="nav-link text-gray-600">Experience</a> <a href="#contact" class="nav-link text-gray-600">Contact</a>
-     </div>
-    </div>
-   </div>
-  </nav><!-- Hero Section -->
-  <section id="about" class="pt-28 pb-20 elegant-gradient">
-   <div class="max-w-6xl mx-auto px-6">
-    <div class="text-center mb-16">
-     <div class="animate-on-scroll">
-      <h1 id="hero-name" class="text-6xl font-light hero-name mb-6">Meriem Jelassi</h1>
-     </div>
-     <div class="animate-on-scroll stagger-1">
-      <p id="hero-tagline" class="text-xl accent-text mb-8 font-medium"> Applied AI research — NLP, Generative Modeling & Graph Learning </p>
-     </div>
-     <div class="animate-on-scroll stagger-2">
-      <p id="hero-bio" class="text-lg max-w-4xl mx-auto mb-12 leading-relaxed"> MSc in Artificial Intelligence at CentraleSupélec (Univ. Paris-Saclay). Former Data Science / Econometrics at Toulouse School of Economics. Interested in language models, representation learning on graphs, and reliable generative systems. </p>
-     </div>
-     <div class="animate-on-scroll stagger-3">
-      <div class="flex flex-wrap justify-center gap-4 mb-12"><button class="btn-primary">Download Resume</button> <a href="#contact" class="btn-secondary">Get In Touch</a>
-      </div>
-     </div>
-     <div class="animate-on-scroll stagger-4">
-      <div class="flex justify-center space-x-4"><a id="github-link" href="https://github.com/meryyj" target="_blank" class="social-icon">
-        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-        </svg></a> <a id="linkedin-link" href="https://www.linkedin.com/in/meriem-jelassi/" target="_blank" class="social-icon">
-        <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-        </svg></a> <a id="email-link" href="mailto:meriemjelassi06@gmail.com" class="social-icon">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg></a>
-      </div>
-
-     </div><!-- Skills Preview -->
-     <div class="animate-on-scroll stagger-5 mt-16">
-      <div class="grid grid-cols-2 md:grid-cols-5 gap-6 max-w-4xl mx-auto">
-       <div class="text-center">
-        <div class="text-2xl font-bold text-gray-800 mb-2">10+</div>
-        <div class="text-sm text-gray-600">End-to-End Projects</div>
-       </div>
-
-       <div class="text-center">
-        <div class="text-2xl font-bold text-gray-800 mb-2">3</div>
-        <div class="text-sm text-gray-600">Research-Like Works</div>
-       </div>
-
-       <div class="text-center">
-        <div class="text-2xl font-bold text-gray-800 mb-2">1</div>
-        <div class="text-sm text-gray-600">Cloud Deployments</div>
-       </div>
-
-       <div class="text-center">
-        <div class="text-2xl font-bold text-gray-800 mb-2">1</div>
-        <div class="text-sm text-gray-600">AI Hackathons & Competitions</div>
-       </div>
-
-       <div class="text-center">
-        <div class="text-2xl font-bold text-gray-800 mb-2">2</div>
-        <div class="text-sm text-gray-600">Languages Spoken</div>
-       </div>
-      </div>
-     </div>
-    </div>
-   </div>
-  </section><!-- Projects Section -->
-  <section id="projects" class="py-20">
-   <div class="max-w-6xl mx-auto px-6">
-    <h2 class="text-4xl section-title">Research Projects</h2>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <div class="card animate-on-scroll">
-       <div class="card-content">
-        <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Learning with Missing Multimodal Graph Data</h3>
-         <div class="metric-badge">In progress</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Research project exploring <strong>probabilistic generative approaches</strong> for
-         <strong>robust learning under missing information</strong> in multimodal, graph-structured datasets.
-         Work focuses on <strong>scalability</strong>, <strong>stability</strong> and <strong>downstream performance</strong>
-         without disclosing domain, data, or model specifics.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Formalized a training pipeline to handle heterogeneous modalities and incomplete observations.</li>
-         <li>• Built evaluation protocols covering imputation quality and impact on downstream tasks.</li>
-         <li>• Benchmarked against representative baselines while keeping setup details private.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Multimodal Learning</span>
-         <span class="tag">Probabilistic Modeling</span>
-         <span class="tag">Graph Representation</span>
-         <span class="tag">Robust ML</span>
-         <span class="tag">Scalability</span>
-        </div>
-
-        <div class="text-sm text-gray-500 italic">
-         Publication-oriented work. Technical specifics available upon request under confidentiality.
-        </div>
-       </div>
-      </div>
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Robust Matrix Completion via M-Estimation</h3>
-         <div class="metric-badge">Completed</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Data mining research project focused on <strong>robust low-rank matrix completion</strong> using 
-         <strong>M-estimators</strong> and adaptive optimization. 
-         Explored how <strong>robust loss functions</strong> improve recovery under noise, sparsity, and outliers.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Implemented scalable alternating minimization algorithms for noisy and incomplete data matrices.</li>
-         <li>• Compared robustness of pseudo-Huber and Tukey estimators across multiple synthetic and real datasets.</li>
-         <li>• Analyzed convergence properties and trade-offs between computational cost and recovery accuracy.</li>
-         <li>• Explored potential extensions toward <strong>probabilistic generative modeling</strong> and large-scale applications.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Matrix Completion</span>
-         <span class="tag">Robust Optimization</span>
-         <span class="tag">M-Estimation</span>
-         <span class="tag">Low-Rank Modeling</span>
-         <span class="tag">Python</span>
-        </div>
-
-        <div class="text-sm text-gray-500 italic"> 
-          Selected for further development toward publication.
-        </div>
-       </div>
-      </div>
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Statistical Validation of Aerospace Simulations</h3>
-         <div class="metric-badge">Completed</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Collaborative research project with <strong>Airbus</strong> conducted at the 
-         <strong>Toulouse School of Economics</strong>, focusing on the <strong>statistical validation of numerical simulations</strong> 
-         against physical test data in aircraft certification.  
-         Developed a <strong>metric-driven framework</strong> to quantify agreement between simulated and experimental results,
-         integrating <strong>Bayesian bias correction</strong> and <strong>multi-metric evaluation</strong> to assess simulation reliability.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Designed a validation methodology combining interpolation, probabilistic correction, and statistical testing.</li>
-         <li>• Implemented <strong>Bayesian model fitting</strong> in TensorFlow Probability for bias correction of simulation outputs.</li>
-         <li>• Applied comprehensive evaluation metrics: RMSE, Wasserstein distance, KS test, and Geers’ shape error.</li>
-         <li>• Conducted <strong>convergence and uncertainty analyses</strong> to evaluate metric stability and reliability.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Simulation Validation</span>
-         <span class="tag">Bayesian Modeling</span>
-         <span class="tag">Uncertainty Quantification</span>
-         <span class="tag">TensorFlow Probability</span>
-         <span class="tag">Applied Statistics</span>
-        </div>
-
-        <div class="text-sm text-gray-500 italic">
-          In partnership with Airbus – Statistical Consulting Project, Toulouse School of Economics (2025).
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-    </section><!-- Applied Projects Section -->
-    <div class="max-w-6xl mx-auto px-6"></div>
-    <h2 class="text-4xl section-title">Applied Projects</h2>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-     <div class="card animate-on-scroll">
-      <div class="card-content">
-       <div class="flex justify-between items-start mb-4">
-         <h3 class="text-xl font-semibold text-gray-800">Enhancing Large Language Models with Human Feedback (RLHF)</h3>
-       <div class="metric-badge">In Progress</div>
-      </div>
-
-      <p class="mb-6 text-gray-600">
-         Implementation of an <strong>end-to-end RLHF pipeline</strong> using Hugging Face's TRL library.
-         The project trains a <strong>reward model</strong> on IMDb review pairs with GPT-2 as the backbone, then applies
-         <strong>Proximal Policy Optimization (PPO)</strong> to align language model outputs with human preferences.  
-         Early results show validation accuracy increasing from <strong>55.6%</strong> to <strong>62.6%</strong> and consistent loss reduction across epochs.
-      </p>
-
-      <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Custom training pipeline: tokenizer, data collator, and reward trainer.</li>
-         <li>• Reward model built from GPT-2 sequence classification head.</li>
-         <li>• PPO stage implemented with custom debugging dataloader and prompt generation.</li>
-         <li>• Next steps: better reward normalization, curated prompts, and refined PPO updates.</li>
-      </ul>
-
-      <div class="mb-2">
-         <span class="tag">RLHF</span>
-         <span class="tag">Hugging Face TRL</span>
-         <span class="tag">PPO</span>
-         <span class="tag">GPT-2</span>
-         <span class="tag">PyTorch</span>
-      </div>
-
-      <a href="https://github.com/MeryyJ/ML-Project---RLHF/blob/main/ML%20Project%20-%20RLHF%20.ipynb"
-         target="_blank"
-         class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800">
-        🔗 View code on GitHub
-      </a>
-
-      <div class="text-sm text-gray-500 italic mt-2">
-         Developed as part of an advanced NLP project – ongoing improvements in reward shaping and PPO alignment.
-      </div>
-     </div>
-    </div>
-    
-    <!-- CARD 2: Diffusion + LoRA -->
-    <div class="card animate-on-scroll">
-        <div class="card-content">
-          <div class="flex justify-between items-start mb-4">
-            <h3 class="text-xl font-semibold text-gray-800">Diffusion on CelebA + LoRA Fine-Tuning</h3>
-            <div class="metric-badge">Planned / In Progress</div>
-          </div>
-
-          <p class="mb-6 text-gray-600">
-            Two-phase project: implement a <strong>DDPM/Score-based diffusion</strong> baseline on <strong>CelebA</strong> (U-Net backbone),
-            then add <strong>LoRA adapters</strong> for efficient domain/style adaptation. Unified repo with clear baselines and ablations.
-          </p>
-
-          <ul class="text-sm text-gray-600 space-y-2 mb-6">
-            <li>• Phase 1: dataset pipeline, U-Net, training loop, FID/IS evaluation & qualitative grids.</li>
-            <li>• Phase 2: LoRA on diffusion UNet; compare quality vs compute (speed, VRAM, steps).</li>
-            <li>• Optional: merge with RLHF-style reporting (wandb) + export inference scripts.</li>
-          </ul>
-
-          <div class="mb-2">
-            <span class="tag">Diffusion</span>
-            <span class="tag">U-Net</span>
-            <span class="tag">CelebA</span>
-            <span class="tag">LoRA</span>
-            <span class="tag">PyTorch</span>
-          </div>
-
-          <div class="text-sm text-gray-500 italic">
-            Designed to be modular: baseline first, LoRA adapters second, with clean benchmarks.
-          </div>
-        </div>
-      </div>    
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Game AI – Vampires vs Werewolves</h3>
-         <div class="metric-badge">In Progress</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Ongoing development of an <strong>autonomous game-playing AI</strong> for the competitive 
-         <em>Vampires vs Werewolves</em> challenge.  
-         The goal is to design a strategic agent capable of <strong>adaptive decision-making</strong> and 
-         <strong>real-time interaction</strong> through a TCP-based client-server architecture.  
-         Current work focuses on refining the agent’s <strong>heuristics, planning depth</strong>, and 
-         <strong>state evaluation consistency</strong>.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Designed <strong>decision trees</strong> and <strong>Monte Carlo-based heuristics</strong> for adaptive strategies.</li>
-         <li>• Implemented <strong>real-time communication</strong> with concurrent updates via socket programming.</li>
-         <li>• Modeled probabilistic combat resolution using stochastic simulation and dominance metrics.</li>
-         <li>• Optimizing runtime to maintain <strong>sub-2s inference per turn</strong> under dynamic map conditions.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Game AI</span>
-         <span class="tag">Search Algorithms</span>
-         <span class="tag">Monte Carlo</span>
-         <span class="tag">Client-Server</span>
-         <span class="tag">Python</span>
-        </div>
-
-        <div class="text-sm text-gray-500 italic">
-         Foundation of AI module – MSc Artificial Intelligence, CentraleSupélec (2025).  
-         Ongoing work focused on strategic optimization and behavior tuning.
-        </div>
-       </div>
-      </div>
-
-      <div class="card animate-on-scroll">
-       <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Pfizer Sales Territory Optimization</h3>
-         <div class="metric-badge">In Progress</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Ongoing research project focused on <strong>multi-objective decision modelling</strong> for optimizing 
-         the assignment of <strong>sales representatives</strong> to geographic territories at Pfizer Turkey.  
-         The model balances <strong>travel distance minimization</strong>, <strong>workload fairness</strong>, and 
-         <strong>territory disruption</strong> while ensuring operational feasibility under real-world constraints.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Formulated <strong>linear programming models</strong> for distance and disruption objectives.</li>
-         <li>• Implemented <strong>ε-constraint method</strong> to derive the <strong>non-dominated Pareto front</strong> of trade-offs.</li>
-         <li>• Used <strong>Gurobi optimizer</strong> for solving large-scale assignment problems (up to 100 zones / 10 SRs).</li>
-         <li>• Exploring model scalability, <strong>partial assignments</strong>, and <strong>office relocation optimization</strong>.</li>
-         <li>• Visualization and sensitivity analysis of solutions in the decision and objective spaces.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Optimization</span>
-         <span class="tag">Linear Programming</span>
-         <span class="tag">Gurobi</span>
-         <span class="tag">Multi-objective Modeling</span>
-         <span class="tag">Operations Research</span>
-        </div>
-
-        <div class="text-sm text-gray-500 italic">
-         Decision Modelling course project – MSc Artificial Intelligence, CentraleSupélec (2025).  
-         Focused on real-world formulation, model robustness, and Pareto-efficient solution exploration.
-        </div>
-       </div>
-      </div>
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Web Mining for Crisis Event Analysis</h3>
-         <div class="metric-badge">In Progress</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Large-scale graph mining project on the <strong>TREC Incident Streams</strong> dataset, integrating 
-         <strong>social graph analysis</strong>, <strong>natural language processing</strong>, and 
-         <strong>supervised learning</strong> to support crisis management. 
-         Built a knowledge extraction pipeline leveraging <strong>NetworkX</strong>, <strong>SentenceTransformers</strong>, 
-         and <strong>BERTopic</strong> for topic modeling, semantic embeddings, and event-level visualization.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Constructed heterogeneous social graphs (Users, Tweets, Events, Hashtags) using <strong>GraphML</strong>.</li>
-         <li>• Designed an interactive crisis dashboard analyzing <strong>temporal activity</strong>, <strong>topics</strong>, and <strong>sentiment trends</strong>.</li>
-         <li>• Developed a hybrid <strong>Information Retrieval / QA system</strong> with <strong>TF-IDF</strong> and <strong>DistilBERT</strong>.</li>
-         <li>• Built a <strong>Tweet Priority Prediction model</strong> combining <strong>graph-based</strong>, <strong>content</strong>, and <strong>user embeddings</strong>.</li>
-         <li>• Achieved <strong>F1 ≈ 0.86</strong> with <strong>XGBoost</strong> optimized via <strong>Optuna</strong> and <strong>SMOTE</strong> resampling.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Graph Mining</span>
-         <span class="tag">NLP</span>
-         <span class="tag">BERTopic</span>
-         <span class="tag">Sentence Transformers</span>
-         <span class="tag">DistilBERT</span>
-         <span class="tag">NetworkX</span>
-         <span class="tag">XGBoost</span>
-         <span class="tag">Optuna</span>
-         <span class="tag">SMOTE</span>
-        </div>
-
-        <a href="https://github.com/MeryyJ/Web-Mining-Crisis-Events"
-         target="_blank"
-         class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800">
-         🔗 View code on GitHub
-        </a>
-
-        <div class="text-sm text-gray-500 italic mt-2">
-         In collaboration with Emma Bastien &amp; Marie Goardet — Master Data Science Web Mining project.
-        </div>
-       </div>
-      </div>
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Reddit Database & Web Mining</h3>
-         <div class="metric-badge">Completed</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Large-scale <strong>database modeling</strong> and <strong>web mining</strong> project based on over 
-         <strong>4 million comments</strong> from the <strong>AskReddit</strong> subreddit (May 2015 dataset).  
-         Built an optimized <strong>SQLite relational schema</strong> from a denormalized 1GB dataset, 
-         designed indexes for scalability, and performed <strong>SQL-based text and user analysis</strong>.  
-         The project combined data engineering, querying performance optimization, and exploratory text analysis.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Designed a normalized <strong>entity–relationship schema</strong> and implemented SQL DDL with primary & foreign keys.</li>
-         <li>• Imported and indexed over <strong>4 million rows</strong> using batch <strong>INSERT INTO … SELECT …</strong> strategies.</li>
-         <li>• Developed <strong>complex SQL queries</strong> to analyze comment activity by user, score, and topic.</li>
-         <li>• Integrated <strong>Python & NLTK</strong> tokenization for lexical exploration and most frequent word extraction.</li>
-         <li>• Produced a <strong>5 MB optimized subset</strong> for efficient querying and demonstration purposes.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">SQL</span>
-         <span class="tag">SQLite</span>
-         <span class="tag">Database Modeling</span>
-         <span class="tag">ETL</span>
-         <span class="tag">NLTK</span>
-         <span class="tag">Web Mining</span>
-         <span class="tag">Data Engineering</span>
-        </div>
-
-        <!-- 🔗 Uncomment once the GitHub repo is available -->
-        <!--
-        <a href="https://github.com/MeryyJ/Reddit-Database-Web-Mining"
-         target="_blank"
-         class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800">
-         🔗 View code on GitHub
-        </a>
-        -->
-
-        <div class="text-sm text-gray-500 italic mt-2">
-         In collaboration with Laoura Shishikhanova &amp; Coralie Sorbet  — M2 Data Science, Database & Web Mining project.
-        </div>
-       </div>
-      </div>
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-          <div class="flex justify-between items-start mb-4">
-           <h3 class="text-xl font-semibold text-gray-800">Predicting Car Prices with Cloud Computing</h3>
-          <div class="metric-badge">Completed</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         End-to-end <strong>machine learning and cloud computing</strong> project predicting optimal car prices 
-         for dealerships using the <strong>New York Cars dataset</strong> (Kaggle).  
-         Deployed on <strong>Google Cloud Platform (GCP)</strong> with <strong>Vertex AI</strong> and <strong>BigQuery</strong>, 
-         this solution integrated advanced <strong>regression models</strong> and an interactive <strong>Looker dashboard</strong> 
-         for business and IT stakeholders.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Designed an end-to-end architecture using <strong>Google Cloud Storage</strong>, 
-               <strong>Dataprep</strong>, <strong>BigQuery</strong>, and <strong>Vertex AI</strong>.</li>
-         <li>• Built predictive models including <strong>Linear Regression</strong>, <strong>Random Forest</strong>, and <strong>XGBoost</strong>.</li>
-         <li>• Applied <strong>hyperparameter tuning</strong> and <strong>feature importance</strong> analysis using <strong>SHAP</strong> and permutation methods.</li>
-         <li>• Deployed and monitored the best-performing <strong>XGBoost</strong> model (R² = <strong>0.95</strong>).</li>
-         <li>• Created a <strong>Looker Studio dashboard</strong> for interactive visualizations and business insights.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Machine Learning</span>
-         <span class="tag">Regression</span>
-         <span class="tag">XGBoost</span>
-         <span class="tag">Vertex AI</span>
-         <span class="tag">BigQuery</span>
-         <span class="tag">Google Cloud Platform</span>
-         <span class="tag">SHAP</span>
-         <span class="tag">Looker Studio</span>
-        </div>
-
-        <!-- 🔗 Uncomment once the GitHub repo is available -->
-        <!--
-        <a href="https://github.com/MeryyJ/New-York-Car-Prices"
-         target="_blank"
-         class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800">
-         🔗 View code on GitHub
-        </a>
-        -->
-
-        <div class="text-sm text-gray-500 italic mt-2">
-         In collaboration with Laoura Shishikhanova &amp; Coralie Sorbet — TSE Consulting Project, M2 Data Science for Social Sciences (2025).
-        </div>
-       </div>
-      </div>
-
-
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Advanced Regression on Ames Housing Dataset</h3>
-         <div class="metric-badge">Completed</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Comprehensive end-to-end project applying <strong>supervised regression techniques</strong> to the 
-         <strong>Ames Housing Dataset</strong> for predicting house sale prices. 
-         Includes advanced preprocessing, feature engineering, 
-         <strong>missing data imputation (MICE)</strong>, <strong>multicollinearity diagnostics (VIF)</strong>, 
-         and <strong>model optimization</strong> using <strong>Optuna</strong> and 
-         <strong>RandomizedSearchCV</strong>.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Implemented <strong>Linear</strong>, <strong>Ridge</strong>, <strong>Lasso</strong>, 
-               <strong>ElasticNet</strong>, <strong>Random Forest</strong>, <strong>Gradient Boosting</strong>, 
-               and <strong>XGBoost</strong> models with comparative analysis.</li>
-         <li>• Designed a <strong>feature engineering pipeline</strong> with age, remodeling, and normalized variables.</li>
-         <li>• Applied <strong>hyperparameter tuning</strong> (Optuna & RandomizedSearchCV) for model refinement.</li>
-         <li>• Conducted <strong>residual diagnostics</strong> to evaluate model robustness and normality assumptions.</li>
-         <li>• Achieved <strong>R² ≈ 0.91</strong> after optimization, outperforming baseline regressors.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Python</span>
-         <span class="tag">Scikit-learn</span>
-         <span class="tag">Optuna</span>
-         <span class="tag">XGBoost</span>
-         <span class="tag">Feature Engineering</span>
-         <span class="tag">Model Optimization</span>
-         <span class="tag">MICE</span>
-        </div>
-
-        <a href="https://github.com/MeryyJ/ML-Project---Ames-Housing"
-         target="_blank"
-         class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800">
-         🔗 View code on GitHub
-        </a>
-
-        <div class="text-sm text-gray-500 italic mt-2">
-         In collaboration with Anaïs Boughanem — Master Data Science coursework in predictive modeling (Ames Housing, Kaggle dataset).
-        </div>
-       </div>
-      </div>
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-          <div class="flex justify-between items-start mb-4">
-            <h3 class="text-xl font-semibold text-gray-800">Customer Churn Prediction — TSE Telecom</h3>
-          <div class="metric-badge">Completed</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         End-to-end <strong>churn prediction</strong> project for a telecom operator, analyzing a dataset of 
-         <strong>7,043 customers</strong> with a churn rate of <strong>26.5%</strong>. 
-         The study aimed to identify at-risk customers and provide actionable insights to improve 
-         customer retention through data-driven decision making.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Conducted detailed <strong>EDA</strong> on demographics, services, and billing patterns to identify churn drivers.</li>
-         <li>• Engineered behavioral and financial features such as <strong>tenure</strong>, 
-               <strong>contract length</strong>, and <strong>monthly charges</strong>.</li>
-         <li>• Applied <strong>Decision Tree</strong> and <strong>Random Forest</strong> models with cross-validation and feature selection.</li>
-         <li>• Highlighted key churn factors: <strong>Fiber subscription</strong>, 
-               <strong>short tenure</strong>, and <strong>month-to-month contracts</strong>.</li>
-         <li>• Achieved <strong>0.79 accuracy</strong> with the Decision Tree model and improved generalization with Random Forest.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Churn Modeling</span>
-         <span class="tag">EDA</span>
-         <span class="tag">Feature Engineering</span>
-         <span class="tag">Decision Tree</span>
-         <span class="tag">Random Forest</span>
-         <span class="tag">Classification</span>
-        </div>
-
-        <!-- 🔗 Uncomment once the GitHub repo is available -->
-        <!--
-        <a href="https://github.com/MeryyJ/TSE-Telecom-Churn"
-         target="_blank"
-         class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800">
-         🔗 View code on GitHub
-        </a>
-        -->
-
-        <div class="text-sm text-gray-500 italic mt-2">
-         In collaboration with Anaïs Boughanem, Emma Bastien &amp; Coralie Sorbet — TSE M2 DSSS Scoring project.
-        </div>
-       </div>
-      </div>
-
-
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Scoring Model for Predicting Corporate Bankruptcies</h3>
-         <div class="metric-badge">Completed</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Developed a <strong>scoring model</strong> to predict corporate bankruptcy risk using large-scale financial 
-         and market data from <strong>WRDS (Compustat + CRSP)</strong>. Implemented feature engineering,
-         multicollinearity analysis, <strong>logistic regression</strong>, <strong>Altman models</strong>, and 
-         <strong>Merton distance-to-default framework</strong>. Extended the analysis with 
-         <strong>LASSO</strong> and <strong>Gradient Boosted Trees</strong> to improve prediction performance.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Built and cleaned dataset of 60+ years of firm-level financial data (1960–2024).</li>
-         <li>• Implemented <strong>Altman (1968, 2004)</strong> & <strong>Merton (1974)</strong> models from scratch.</li>
-         <li>• Applied <strong>Bayesian optimization</strong> and <strong>time-series cross-validation</strong>.</li>
-         <li>• Achieved <strong>AUC ≈ 0.91</strong> with Gradient Boosted Trees on test data.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Financial Modeling</span>
-         <span class="tag">WRDS</span>
-         <span class="tag">Logistic Regression</span>
-         <span class="tag">Altman Z-Score</span>
-         <span class="tag">Merton Model</span>
-         <span class="tag">XGBoost</span>
-         <span class="tag">R</span>
-        </div>
-
-        <a href="https://github.com/MeryyJ/Scoring-Model" 
-         target="_blank" 
-         class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800">
-         🔗 View code on GitHub
-        </a>
-
-        <div class="text-sm text-gray-500 italic mt-2">
-         In collaboration with Laoura Shishikhanova &amp; Yekaterina Drozd — Master Data Science coursework project.
-        </div>
-       </div>
-      </div>
-
-      <!-- PyTorch for Deep Learning (Completed) -->
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">PyTorch for Deep Learning</h3>
-         <div class="metric-badge">Completed</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Comprehensive deep learning implementation using <strong>PyTorch</strong>, focused on understanding 
-         <strong>autograd mechanics</strong>, optimizer behavior, and CNN architectures.
-         Built and trained a <strong>VGG-style network</strong> on <em>Fashion-MNIST</em> with
-         <strong>BatchNorm</strong>, <strong>Dropout</strong>, <strong>Mixup</strong>, and
-         <strong>cosine learning rate scheduling</strong> for robust generalization.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Verified gradient flows analytically and via <code>torch.autograd</code>.</li>
-         <li>• Implemented custom optimizers: <strong>SGD</strong>, <strong>Momentum</strong>, <strong>Adam</strong>, and <strong>RMSprop</strong>.</li>
-         <li>• Designed training pipeline with <strong>data augmentation</strong> and <strong>LR finder</strong>.</li>
-         <li>• Achieved ~<strong>79%</strong> test accuracy with efficient regularization setup.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">PyTorch</span>
-         <span class="tag">CNN</span>
-         <span class="tag">Optimization</span>
-         <span class="tag">BatchNorm</span>
-         <span class="tag">Mixup</span>
-         <span class="tag">Cosine LR</span>
-        </div>
-
-        <a href="https://github.com/MeryyJ/Project---PyTorch-for-Deep-Learning/blob/main/Copie_de_projet_notebook.ipynb"
-         target="_blank"
-         class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800">
-         🔗 View code on GitHub
-        </a>
-
-        <div class="text-sm text-gray-500 italic mt-2">
-         In collaboration with Emma Bastien &amp; Laoura Shishikhanova – coursework project (completed).
-        </div>
-       </div>
-      </div>
-
-      <div class="card animate-on-scroll">
-        <div class="card-content">
-         <div class="flex justify-between items-start mb-4">
-          <h3 class="text-xl font-semibold text-gray-800">Functional Data Analysis of Walmart Sales</h3>
-         <div class="metric-badge">Completed</div>
-        </div>
-
-        <p class="mb-6 text-gray-600">
-         Advanced <strong>Functional Data Analysis (FDA)</strong> project on <strong>Walmart’s weekly sales</strong> 
-         (2010–2012), aiming to model temporal sales dynamics across <strong>45 stores</strong> and 
-         <strong>81 departments</strong>.  
-         The study applied <strong>smoothing techniques</strong>, <strong>registration</strong>, 
-         <strong>Functional PCA</strong>, and <strong>clustering</strong> to uncover consistent seasonal 
-         and holiday-driven sales trends.
-        </p>
-
-        <ul class="text-sm text-gray-600 space-y-2 mb-6">
-         <li>• Conducted <strong>exploratory data analysis</strong> and handled anomalies in 4M+ weekly sales entries.</li>
-         <li>• Demonstrated significant impact of <strong>holiday weeks</strong> on sales 
-               (p-value = <strong>2.06e-12</strong> from Welch t-test).</li>
-         <li>• Smoothed time series with <strong>B-splines</strong> and aligned sales curves via <strong>temporal registration</strong>.</li>
-         <li>• Applied <strong>Functional PCA</strong> to extract dominant sales modes (FPC1 = <strong>83.4%</strong> variance explained).</li>
-         <li>• Performed <strong>K-Means</strong> and <strong>Hierarchical clustering</strong> (optimal K = 4) to identify 
-               sales behavior patterns across stores.</li>
-        </ul>
-
-        <div class="mb-2">
-         <span class="tag">Functional Data Analysis</span>
-         <span class="tag">FPCA</span>
-         <span class="tag">Registration</span>
-         <span class="tag">K-Means</span>
-         <span class="tag">Hierarchical Clustering</span>
-         <span class="tag">B-Splines</span>
-         <span class="tag">R</span>
-         <span class="tag">Statistical Modeling</span>
-        </div>
-
-        <!-- 🔗 Uncomment once the GitHub repo is available -->
-        <!--
-        <a href="https://github.com/MeryyJ/Walmart-FDA-Project"
-         target="_blank"
-         class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800">
-         🔗 View code on GitHub
-        </a>
-        -->
-
-        <div class="text-sm text-gray-500 italic mt-2">
-         In collaboration with Laoura Shishikhanova — Big Data &amp; Functional Data Analysis project, TSE (2025).
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-    
-    <div class="mt-16 animate-on-scroll">
-     <div class="bg-white rounded-2xl p-8 border border-gray-200">
-      <div class="flex items-center justify-between mb-6">
-       <h3 class="text-2xl font-semibold text-gray-800">AI Hackathons & Competitions</h3>
-        <span class="metric-badge">1 completed — expanding</span>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <!-- Hackathon card -->
-        <div class="card">
-         <div class="card-content">
-          <div class="flex justify-between items-start mb-2">
-            <h4 class="text-lg font-semibold text-gray-800">Birds With Sunglasses – Climate & Sound AI Hackathon</h4>
-            <span class="text-sm text-gray-500">Oct 2025 · 24h Challenge</span>
-          </div>
-          <p class="text-gray-600 mb-4">
-            Designed an <strong>audio event detection model</strong> to identify <em>European bee-eater</em> calls in 
-            Kenyan park recordings, supporting ecological research on the impact of climate change on migration timing.  
-            Emphasis was placed on <strong>high recall</strong> detection under strong class imbalance and noisy conditions.
-          </p>
-          <ul class="text-sm text-gray-600 space-y-1 mb-4">
-            <li>• Built a <strong>spectrogram-based CNN</strong> trained on <em>bird_songs</em> and applied to raw park audios.</li>
-            <li>• Implemented <strong>data augmentation</strong> (time masking, noise injection) for robustness.</li>
-            <li>• Designed a <strong>post-processing pipeline</strong> merging detections into time intervals for JSON output.</li>
-            <li>• Evaluated performance with custom <strong>recall-weighted metric</strong> and timestamp overlap scoring.</li>
-          </ul>
-          <div class="flex flex-wrap gap-2 mb-3">
-            <span class="tag">Audio Classification</span>
-            <span class="tag">CNN</span>
-            <span class="tag">Spectrograms</span>
-            <span class="tag">Signal Processing</span>
-            <span class="tag">PyTorch</span>
-            <span class="tag">SoundEventDetection</span>
-          </div>
-          <div class="text-sm text-gray-500 italic">
-            24h AI Hackathon — Ranked top results in recall-focused bird call detection for ecological monitoring.
-          </div>
-        </div>
-       </div>
-      </div>
-     </div>
-    </div>
-
-
-
-    </div><!-- Research Interests -->
-    <div class="mt-16 animate-on-scroll">
-     <div class="bg-white rounded-2xl p-8 border border-gray-200">
-      <h3 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Research Interests &amp; Expertise</h3>
-       <div class="grid md:grid-cols-3 gap-8">
-        <!-- NLP & LLMs -->
-         <div class="text-center">
-          <div class="w-16 h-16 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mx-auto mb-4">
-           <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-           </svg>
-          </div>
-          <h4 class="font-semibold text-gray-800 mb-2">Natural Language Processing &amp; LLMs</h4>
-          <p class="text-sm text-gray-600">
-           Large language models, <strong>fine-tuning (LoRA, RLHF)</strong>, <strong>multimodal reasoning</strong> and model alignment for real-world applications.
-          </p>
-         </div>
-
-         <!-- Generative AI & Reinforcement Learning -->
-         <div class="text-center">
-          <div class="w-16 h-16 bg-gradient-to-br from-green-100 to-green-200 rounded-full flex items-center justify-center mx-auto mb-4">
-           <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M13 10V3L4 14h7v7l9-11h-7z"/>
-           </svg>
-          </div>
-          <h4 class="font-semibold text-gray-800 mb-2">Generative AI &amp; Reinforcement Learning</h4>
-          <p class="text-sm text-gray-600">
-           <strong>Diffusion models</strong>, <strong>VAE/GANs</strong>, and <strong>RL-based decision systems</strong> for autonomous or creative agents (NPCs, games, simulations).
-          </p>
-         </div>
-
-         <!-- Representation & Graph Learning -->
-         <div class="text-center">
-          <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center mx-auto mb-4">
-           <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-           </svg>
-          </div>
-          <h4 class="font-semibold text-gray-800 mb-2">Representation &amp; Graph Machine Learning</h4>
-          <p class="text-sm text-gray-600">
-           <strong>Graph neural networks</strong>, <strong>representation learning</strong> (contrastive/self-supervised), and model interpretability for structured and relational data.
-          </p>
-         </div>
-        </div>
-       </div>
+    :root {
+      --ink: #17221d;
+      --muted: #5c6862;
+      --paper: #f5f4ee;
+      --card: #fcfbf7;
+      --line: #d8d9d1;
+      --accent: #0d6b50;
+      --accent-soft: #dcebe4;
+      --warm: #a9502d;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    h1, h2, h3, p, a { overflow-wrap: anywhere; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .mono {
+      font-family: "DM Mono", monospace;
+      font-size: .76rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 244, 238, .93);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    nav .wrap {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand { font-weight: 800; text-decoration: none; letter-spacing: -.03em; }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(252, 251, 247, .75);
+    }
+    .nav-links a {
+      color: var(--muted);
+      padding: 7px 11px;
+      border-radius: 4px;
+      font-size: .84rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: .2s ease;
+    }
+    .nav-links a:hover { color: var(--accent); background: var(--accent-soft); }
+    .nav-links a.active { color: white; background: var(--accent); }
+    .hero {
+      padding: 92px 0 68px;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(13, 107, 80, .12), transparent 30%),
+        var(--paper);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr .7fr;
+      gap: 72px;
+      align-items: end;
+    }
+    .eyebrow { color: var(--accent); font-weight: 500; }
+    h1 {
+      margin: 18px 0 24px;
+      max-width: 790px;
+      font-size: clamp(3rem, 7vw, 6.4rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+    .lead {
+      max-width: 750px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2vw, 1.34rem);
+    }
+    .lead strong { color: var(--ink); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 17px;
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      font-size: .86rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+    .button.primary { background: var(--ink); color: white; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(23, 34, 29, .12); }
+    .status {
+      padding: 24px;
+      border: 1px solid var(--line);
+      background: rgba(252, 251, 247, .7);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px var(--accent-soft);
+    }
+    .status h2 { margin: 18px 0 8px; font-size: 1.05rem; }
+    .status p { margin: 0; color: var(--muted); font-size: .9rem; }
+    section { padding: 78px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 88px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: .7fr 1.5fr;
+      gap: 60px;
+      margin-bottom: 40px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -.055em;
+    }
+    .section-head p { max-width: 720px; margin: 0; color: var(--muted); }
+    .agenda {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+    }
+    .agenda article { padding: 28px; background: var(--card); }
+    .agenda article + article { border-left: 1px solid var(--line); }
+    .agenda .number { color: var(--warm); }
+    .agenda h3 { margin: 36px 0 10px; font-size: 1.08rem; }
+    .agenda p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .projects { display: grid; gap: 16px; }
+    .project {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 42px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      transition: .2s ease;
+    }
+    .project:hover { border-color: #9cac9f; transform: translateY(-2px); }
+    .project-meta { color: var(--muted); font-size: .82rem; }
+    .project-meta .label {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 4px 8px;
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .project h3 { margin: 0 0 10px; font-size: 1.35rem; letter-spacing: -.025em; }
+    .project p { margin: 0 0 16px; color: var(--muted); }
+    .finding {
+      padding-left: 14px;
+      border-left: 2px solid var(--warm);
+      color: var(--ink) !important;
+      font-size: .9rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+    .tag {
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "DM Mono", monospace;
+      font-size: .66rem;
+    }
+    .timeline { border-top: 1px solid var(--line); }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 40px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline-item:last-child { border-bottom: 0; }
+    .timeline-item .timeline-meta { display: flex; flex-direction: column; gap: 4px; padding-top: 3px; }
+    .timeline-item h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .timeline-item strong { color: var(--ink); }
+    .timeline-item p > strong:first-child {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stack article { padding: 26px; border: 1px solid var(--line); background: var(--card); }
+    .stack h3 { margin: 0 0 16px; font-size: 1rem; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .archive {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .archive article {
+      display: flex;
+      min-height: 210px;
+      flex-direction: column;
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .archive h3 { margin: 18px 0 8px; font-size: 1rem; line-height: 1.35; }
+    .archive p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .archive .result { margin-top: 10px; color: var(--ink); }
+    .archive a {
+      margin-top: auto;
+      padding-top: 18px;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .archive-group {
+      margin: 44px 0 18px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .archive-group h3 { margin: 0 0 6px; font-size: 1.25rem; }
+    .archive-group p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .hackathon-card {
+      display: grid;
+      grid-template-columns: .7fr 1.5fr;
+      gap: 60px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+    .hackathon-card h3 { margin: 0 0 10px; font-size: 1rem; line-height: 1.35; }
+    .hackathon-card p { margin: 0 0 12px; color: var(--muted); font-size: .9rem; }
+    .contact { text-align: center; }
+    .contact h2 {
+      margin: 8px auto 18px;
+      max-width: 850px;
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -.07em;
+    }
+    .contact p { max-width: 650px; margin: 0 auto; color: var(--muted); }
+    .contact .actions { justify-content: center; }
+    footer { padding: 26px 0; color: var(--muted); font-size: .78rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 800px) {
+      nav .wrap {
+        width: 100%;
+        padding: 10px 20px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .nav-links a { flex: 0 0 auto; }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .hero { padding-top: 62px; }
+      .hero-grid, .section-head, .project, .timeline-item, .hackathon-card { grid-template-columns: 1fr; gap: 24px; }
+      .agenda, .stack, .archive { grid-template-columns: 1fr; }
+      .agenda article + article { border-left: 0; border-top: 1px solid var(--line); }
+      .agenda h3 { margin-top: 18px; }
+      section { scroll-margin-top: 130px; }
+      footer .wrap { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      nav .wrap { padding: 9px 14px; }
+      .nav-links a { padding: 7px 9px; font-size: .78rem; }
+      .hero { padding: 44px 0 52px; }
+      h1 { font-size: 2.55rem; letter-spacing: -.065em; }
+      .lead { font-size: 1rem; }
+      section { padding: 54px 0; scroll-margin-top: 128px; }
+      .section-head { margin-bottom: 28px; }
+      .agenda article, .project, .stack article, .archive article, .hackathon-card, .status { padding: 20px; }
+      .actions { flex-direction: column; }
+      .button { width: 100%; justify-content: center; text-align: center; }
+      .contact h2 { font-size: 2.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#top">Meriem Jelassi</a>
+      <div class="nav-links">
+        <a href="#agenda">Research</a>
+        <a href="#work">Selected work</a>
+        <a href="#trajectory">Trajectory</a>
+        <a href="#archive">All projects</a>
+        <a href="#contact">Contact</a>
       </div>
     </div>
-  </section><!-- Skills Section -->
-  <section id="skills" class="py-20 bg-gray-50">
-   <div class="max-w-6xl mx-auto px-6">
-    <h2 class="text-4xl section-title">Technical Skills</h2>
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Programming Languages -->
-     <div class="card animate-on-scroll stagger-1">
-      <div class="card-content">
-       <div class="flex items-center mb-6">
-        <div class="w-12 h-12 bg-gradient-to-br from-blue-100 to-blue-200 rounded-lg flex items-center justify-center mr-4">
-         <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-         </svg>
-        </div>
-        <h3 class="text-xl font-semibold text-gray-800">Programming</h3>
-       </div>
-       <div class="flex flex-wrap gap-3">
-         <span class="tag">Python</span> 
-         <span class="tag">R</span> 
-         <span class="tag">SQL</span> 
-         <span class="tag">LaTeX</span> 
-         <span class="tag">HTML</span> 
-         <span class="tag">MATLAB</span>
-         <span class="tag">PySpark</span>
-         <span class="tag">VBA</span>
-       </div>
-      </div>
-     </div><!-- ML/AI Frameworks -->
-     <div class="card animate-on-scroll stagger-2">
-      <div class="card-content">
-       <div class="flex items-center mb-6">
-        <div class="w-12 h-12 bg-gradient-to-br from-green-100 to-green-200 rounded-lg flex items-center justify-center mr-4">
-         <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-         </svg>
-        </div>
-        <h3 class="text-xl font-semibold text-gray-800">ML/AI Frameworks</h3>
-       </div>
-       <div class="flex flex-wrap gap-3">
-         <span class="tag">PyTorch</span> 
-         <span class="tag">TensorFlow</span> 
-         <span class="tag">Hugging Face</span> 
-         <span class="tag">Scikit-learn</span> 
-         <span class="tag">Keras</span> 
-         <span class="tag">NumPy</span> 
-         <span class="tag">NLTK</span>
-         <span class="tag">SpaCy</span>
-         <span class="tag">Transformers</span>
-         <span class="tag">Pandas</span>
-         <span class="tag">NetworkX</span>
-         <span class="tag">Matplotlib / Seaborn</span>
-       </div>
-      </div>
-     </div><!-- Tools & Technologies -->
-     <div class="card animate-on-scroll stagger-3">
-      <div class="card-content">
-       <div class="flex items-center mb-6">
-        <div class="w-12 h-12 bg-gradient-to-br from-purple-100 to-purple-200 rounded-lg flex items-center justify-center mr-4">
-         <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-         </svg>
-        </div>
-        <h3 class="text-xl font-semibold text-gray-800">Tools &amp; Cloud</h3>
-       </div>
-       <div class="flex flex-wrap gap-3">
-         <span class="tag">Git/GitHub</span>
-         <span class="tag">CUDA</span>
-         <span class="tag">AWS</span> 
-         <span class="tag">GCP</span> 
-         <span class="tag">BigQuery</span> 
-         <span class="tag">Jupyter</span>
-         <span class="tag">VS Code</span> 
-         <span class="tag">MongoDB</span>
-         <span class="tag">Skywise</span>
-         <span class="tag">Pack Office</span>
-         <span class="tag">Pycharm</span>
-         <span class="tag">Unity (beginner)</span>
-       </div>
-      </div>
-     </div>
-    </div><!-- Additional Skills Tags -->
-    <div class="mt-12 animate-on-scroll">
-     <div class="bg-white rounded-2xl p-8 border border-gray-200">
-      <h3 class="text-xl font-semibold text-gray-800 mb-6 text-center">Additional Expertise</h3>
-      <div class="flex flex-wrap justify-center gap-3">
-         <span class="tag">Deep Learning</span>
-         <span class="tag">Machine Learning</span>  
-         <span class="tag">Computer Vision</span> 
-         <span class="tag">Reinforcement Learning</span>
-         <span class="tag">Natural Language Processing</span> 
-         <span class="tag">Large Language Models (LLMs)</span>
-         <span class="tag">Graph Neural Networks</span> 
-         <span class="tag">Generative AI</span> 
-         <span class="tag">MLOps</span> 
-         <span class="tag">Data Visualization</span> 
-         <span class="tag">Statistical Modeling</span> 
-         <span class="tag">Time Series Analysis</span>
-         <span class="tag">Evaluation Pipelines</span> 
-         <span class="tag">A/B Testing</span> 
-         <span class="tag">Research Methodology</span> 
-         <span class="tag">Technical Writing</span>
-      </div>
-     </div>
-    </div>
-   </div>
+  </nav>
 
-  </section><!-- Education Section -->
-  <section id="education" class="py-20">
-   <div class="max-w-6xl mx-auto px-6">
-    <h2 class="text-4xl section-title">Education</h2>
-    <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-     <!-- MSc CentraleSupélec -->
-     <div class="card">
-      <div class="flex justify-between items-start mb-4">
-       <div>
-        <h3 class="text-xl font-semibold text-gray-800">Master of Science in Artificial Intelligence</h3>
-        <p class="font-medium accent-text">CentraleSupélec – Université Paris-Saclay</p>
-       </div><span class="text-sm text-gray-500">2025 – 2026</span>
-      </div>
-      <p class="mb-6 text-gray-600">Highly selective engineering and research-oriented master's program focusing on <strong>advanced machine learning, generative AI, and natural language processing</strong>.  
-                                    Combines rigorous mathematical foundations with large-scale applied projects in collaboration with industry and research labs.</p>
-      <div class="space-y-3">
-       <div>
-        <h4 class="font-semibold text-gray-700 mb-2">Specializations:</h4>
-        <ul class="text-sm text-gray-600 space-y-1">
-         <li>• Deep Learning and Optimization</li>
-         <li>• Natural Language Processing & Large Language Models</li>
-         <li>• Generative Models</li>
-         <li>• Graph Representation Learning</li>
-        </ul>
-       </div>
-      </div>
-     </div>
-
-     <!-- M2 D3S -->
-     <div class="card">
-      <div class="flex justify-between items-start mb-4">
-       <div>
-        <h3 class="text-xl font-semibold text-gray-800">Master in Data Science</h3>
-        <p class="font-medium accent-text">Toulouse School of Economics – Université Toulouse Capitole</p>
-       </div><span class="text-sm text-gray-500">2023 – 2025</span>
-      </div>
-      <p class="mb-6 text-gray-600">International and research-oriented program combining <strong>machine learning, statistics, and computational modeling</strong> with applications to social, textual, and behavioral data. 
-                                    Balanced between theoretical rigor and hands-on data science projects.</p>
-      <div class="space-y-3">
-       <div>
-        <h4 class="font-semibold text-gray-700 mb-2">Key coursework & technical focus:</h4>
-        <ul class="text-sm text-gray-600 space-y-1">
-         <li>• Mathematics of Machine and Deep Learning Algorithms</li>
-         <li>• Data Mining, Big Data Systems & Databases</li>
-         <li>• Graph Analysis, Spatial Econometrics & Web Mining</li>
-         <li>• Python and R for Large-Scale Statistical Computing</li>
-         <li>• Advanced Topics in Applied AI and Datanomics</li>
-        </ul>
-       </div>
-      </div>
-     </div>
-
-     <!-- Double Licence Économie & MIASHS -->
-     <div class="card">
-      <div class="flex justify-between items-start mb-4">
-       <div>
-        <h3 class="text-xl font-semibold text-gray-800">Double Bachelor’s Degree – Economics & Applied Mathematics (MIASHS)</h3>
-        <p class="font-medium accent-text">Toulouse School of Economics – Université Toulouse Capitole</p>
-       </div><span class="text-sm text-gray-500">2020 – 2023</span>
-      </div>
-      <p class="mb-6 text-gray-600">Highly selective dual-degree program combining <strong>Economics, Applied Mathematics, and Computer Science</strong>.  
-                                    Provided a strong quantitative foundation for advanced studies in econometrics, data science, and artificial intelligence.</p>
-      <div class="space-y-3">
-       <div>
-        <h4 class="font-semibold text-gray-700 mb-2">Key coursework & technical focus:</h4>
-        <ul class="text-sm text-gray-600 space-y-1">
-         <li>• Microeconomics, Macroeconomics, and Game Theory</li>
-         <li>• Probability, Statistics, Analysis, and Optimization</li>
-         <li>• Programming in Python and R for Data Analysis</li>
-         <li>• Applied Data Projects and Market Simulations (Project-Based Learning)</li>
-        </ul>
-       </div>
-      </div>
-     </div>
-
-    </div>
-   </div>
-  </section><!-- Experience Section -->
-  <section id="experience" class="py-20 bg-gray-50">
-   <div class="max-w-6xl mx-auto px-6">
-    <h2 class="text-4xl section-title">Experience</h2>
-    <div class="relative max-w-4xl mx-auto">
-     <div class="timeline-line"></div>
-
-     <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="card">
-       <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4">
+  <main id="top">
+    <header class="hero">
+      <div class="wrap hero-grid">
         <div>
-         <h3 class="text-xl font-semibold text-gray-800">Data Scientist Intern</h3>
-         <p class="font-medium accent-text">Airbus</p>
-        </div><span class="text-sm text-gray-500 mt-2 lg:mt-0">Apr 2025 – Sept 2025</span>
-       </div>
-       <ul class="space-y-2 text-gray-600">
-        <li>• Developed a performance monitoring cockpit integrating <strong>predictive ML models</strong> and advanced analytics within Skywise.</li>
-        <li>• Applied <strong>NLP methods</strong> (Sentence Transformers, topic modeling, clustering) for root cause analysis on textual reports.</li>
-        <li>• Built <strong>interpretable dashboards</strong> and ETL pipelines for KPI tracking and anomaly detection in production data.</li>
-        <li>• Collaborated with cross-functional teams to enhance decision-making and operational safety.</li>
-       </ul>
+          <div class="eyebrow mono">MSc AI student · Research-oriented engineer</div>
+          <h1>Building agents that reason, plan, and adapt.</h1>
+          <p class="lead">
+            I am an MSc AI student at <strong>CentraleSupélec</strong> and an R&amp;D intern at
+            <strong>Ubisoft La Forge, in partnership with Inria Flowers</strong>, where I work on LLM-based planning
+            for autonomous agents. More broadly, I am interested in sequential decision-making and multi-agent learning
+            across interactive, simulated, and embodied environments.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="mailto:meriemjelassi06@gmail.com?subject=Research%20conversation">Start a research conversation ↗</a>
+            <a class="button" href="https://github.com/MeryyJ" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="button" href="https://www.linkedin.com/in/meriem-jelassi/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+        <aside class="status">
+          <div class="mono"><span class="status-dot"></span>Current focus</div>
+          <h2>LLM planning for interactive environments</h2>
+          <p>Studying how language-model agents can form, revise, and execute plans under uncertainty.</p>
+        </aside>
       </div>
-     </div>
-     <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="card">
-       <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4">
-        <div>
-         <h3 class="text-xl font-semibold text-gray-800">Data Engineer Intern</h3>
-         <p class="font-medium accent-text">CGI</p>
-        </div><span class="text-sm text-gray-500 mt-2 lg:mt-0">Apr 2024 – Aug 2024</span>
-       </div>
-       <ul class="space-y-2 text-gray-600">
-        <li>• Contributed to <strong>data transformation and visualization projects</strong> in the financial sector.</li>
-        <li>• Designed dashboards with <strong>MicroStrategy</strong> and automated reporting pipelines integrated with <strong>Cloud data warehouses</strong> (Starburst, Denodo).</li>
-        <li>• Evaluated performance of data virtualization solutions and supported migration toward scalable data platforms.</li>
-        <li>• Enhanced the existing data flow architecture, improving reliability and processing efficiency.</li>
-       </ul>
+    </header>
+
+    <section id="agenda">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Research agenda</h2>
+          <p>
+            I study how autonomous agents can learn, reason, plan, and coordinate in complex environments.
+            My goal is to develop reliable decision-making systems that adapt under uncertainty and transfer across
+            interactive, simulated, and physical settings.
+          </p>
+        </div>
+        <div class="agenda">
+          <article>
+            <span class="number mono">01 · Learn & adapt</span>
+            <h3>Intelligent agents, reinforcement learning & sequential decision-making</h3>
+            <p>Agents capable of learning, planning, and adapting in complex interactive or physical environments, with a focus on reinforcement learning, deep learning, and sequential decision-making.</p>
+          </article>
+          <article>
+            <span class="number mono">02 · Reason & plan</span>
+            <h3>LLM agents, planning & reasoning</h3>
+            <p>LLM-based agents for reasoning, planning, tool use, and reliable decision-making in interactive, simulated, or embodied environments.</p>
+          </article>
+          <article>
+            <span class="number mono">03 · Coordinate</span>
+            <h3>Multi-agent learning, coordination & emergent behavior</h3>
+            <p>Multi-agent reinforcement learning for coordination, cooperation, competition, and emergent behavior in simulated, robotic, and interactive environments.</p>
+          </article>
+        </div>
       </div>
-     </div>
-    </div>
-   </div>
-  </section><!-- Contact Section -->
-  <section id="contact" class="py-20 bg-gray-50">
-   <div class="max-w-5xl mx-auto px-6">
-    <h2 class="text-4xl section-title">Let's Connect</h2>
-    <div class="grid md:grid-cols-2 gap-12">
-     <div>
-      <h3 class="text-2xl font-semibold text-gray-800 mb-8">Get In Touch</h3>
-      <div class="space-y-6">
-       <div class="flex items-center space-x-4">
-        <div class="social-icon">
-         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-         </svg>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Selected research</h2>
+          <p>Selected for methodological depth, clear empirical questions, and alignment with my longer-term research agenda.</p>
         </div>
-        <div>
-         <h4 class="font-semibold text-gray-800">Email</h4>
-         <p id="contact-email-display" class="text-gray-600">meriemjelassi06@gmail.com</p>
+        <div class="projects">
+          <article class="project">
+            <div class="project-meta">
+              <span class="label mono">Ongoing · Publication-oriented</span><br>
+              CentraleSupélec × Inria OPIS<br>
+              Supervised by F. Malliaros and D. Malitesta
+            </div>
+            <div>
+              <h3>Generative and representation learning for multimodal graph data</h3>
+              <p>Developing diffusion-inspired and graph neural architectures for multimodal synthesis and imputation, with a focus on how relational priors affect robustness and generalization.</p>
+              <p class="finding"><strong>Research question:</strong> when and how can graph structure compensate for incomplete observations across modalities?</p>
+              <div class="tags"><span class="tag">DIFFUSION MODELS</span><span class="tag">GRAPH ML</span><span class="tag">MISSING DATA</span><span class="tag">REPRESENTATION LEARNING</span></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">
+              <span class="label mono">Empirical study · 2026</span><br>
+              CentraleSupélec<br>
+              Reinforcement learning and scientific discovery
+            </div>
+            <div>
+              <h3>Deep symbolic regression via reinforcement learning</h3>
+              <p>Built a full DSR pipeline using an LSTM policy, DeepSets encoder, and risk-seeking policy gradients; evaluated action masking, curricula, constant optimization, beam search, and MCTS.</p>
+              <p class="finding"><strong>Key result:</strong> 83% exact recovery on Nguyen but 16.8% on Feynman, exposing a structural mismatch between sequential policies and hierarchical expressions.</p>
+              <div class="tags"><span class="tag">RL</span><span class="tag">SYMBOLIC REGRESSION</span><span class="tag">MCTS</span><span class="tag">PYTORCH</span></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">
+              <span class="label mono">Empirical study · 2026</span><br>
+              CentraleSupélec<br>
+              Explainable AI and computer vision
+            </div>
+            <div>
+              <h3>Evaluating explainability in facial emotion recognition</h3>
+              <p>Compared Grad-CAM, LIME, KernelSHAP, and DeepSHAP using deletion/insertion faithfulness, perturbation robustness, and causal facial-region masking on RAF-DB.</p>
+              <p class="finding"><strong>Key result:</strong> LIME was most faithful, Grad-CAM most stable, while KernelSHAP proved fragile under coarse region approximations.</p>
+              <div class="tags"><span class="tag">XAI</span><span class="tag">COMPUTER VISION</span><span class="tag">ROBUSTNESS</span><span class="tag">SHAP</span></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">
+              <span class="label mono">Research project · Ongoing</span><br>
+              Robust statistics and optimization
+            </div>
+            <div>
+              <h3>Robust matrix completion via M-estimation</h3>
+              <p>Studying scalable low-rank recovery under noise, sparsity, and outliers through robust loss functions and adaptive alternating optimization.</p>
+              <p class="finding"><strong>Methodological focus:</strong> characterize trade-offs between recovery accuracy, robustness, and computational cost.</p>
+              <div class="tags"><span class="tag">ROBUST STATISTICS</span><span class="tag">OPTIMIZATION</span><span class="tag">MATRIX COMPLETION</span></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-meta">
+              <span class="label mono">Research consulting project · 2025</span><br>
+              Airbus × Toulouse School of Economics<br>
+              Aerospace simulation validation
+            </div>
+            <div>
+              <h3>Statistical validation of aerospace simulations</h3>
+              <p>Developed a metric-driven framework to validate numerical simulations against physical aircraft-certification tests, combining Bayesian bias correction with multi-metric evaluation.</p>
+              <p class="finding"><strong>Research contribution:</strong> integrated RMSE, Wasserstein distance, KS testing, Geers’ shape error, and uncertainty analysis to assess simulation reliability.</p>
+              <div class="tags"><span class="tag">BAYESIAN MODELING</span><span class="tag">UNCERTAINTY QUANTIFICATION</span><span class="tag">SIMULATION VALIDATION</span><span class="tag">TENSORFLOW PROBABILITY</span></div>
+            </div>
+          </article>
         </div>
-       </div>
-       <div class="flex items-center space-x-4">
-        <div class="social-icon">
-         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-         </svg>
-        </div>
-        <div>
-         <h4 class="font-semibold text-gray-800">LinkedIn</h4>
-         <p id="contact-linkedin-display" class="text-gray-600">https://www.linkedin.com/in/meriem-jelassi/</p>
-        </div>
-       </div>
-       <div class="flex items-center space-x-4">
-        <div class="social-icon">
-         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-         </svg>
-        </div>
-        <div>
-         <h4 class="font-semibold text-gray-800">GitHub</h4>
-         <p id="contact-github-display" class="text-gray-600">https://github.com/MeryyJ</p>
-        </div>
-       </div>
       </div>
-     </div>
+    </section>
 
-     <div class="card">
-      <h3 class="text-2xl font-semibold text-gray-800 mb-4">Direct Contact</h3>
+    <section id="trajectory">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Trajectory</h2>
+          <p>From econometrics and applied mathematics to research on intelligent agents, LLM planning, and generative learning — built across selective programs, research labs, and industry.</p>
+        </div>
+        <div class="timeline">
 
-      <div class="p-4 mb-4 rounded-lg bg-yellow-50 border border-yellow-200 text-yellow-800">
-        The contact form is temporarily unavailable. Please reach out via email or LinkedIn 👇
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="mono eyebrow">May 2026 – Present</span>
+              <span class="mono" style="color:var(--muted);">R&D internship · Bordeaux, France</span>
+            </div>
+            <div>
+              <h3>Ubisoft La Forge <span style="font-weight:400;color:var(--muted)">× Inria Flowers</span></h3>
+              <p><strong>R&D Developer Assistant — Software Development Core Tech</strong> Investigating how LLMs can be combined with AI planning algorithms to translate natural language instructions into formally valid action plans for autonomous agents. Designing a planning-based framework for reliable, goal-directed behavior in complex interactive environments.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="mono eyebrow">Sept 2025 – Present</span>
+              <span class="mono" style="color:var(--muted);">MSc · Paris-Saclay, France</span>
+            </div>
+            <div>
+              <h3>CentraleSupélec <span style="font-weight:400;color:var(--muted)">· Université Paris-Saclay</span></h3>
+              <p><strong>Master of Science in Artificial Intelligence</strong> Specializations in deep learning, reinforcement learning, NLP & LLMs, multi-agent systems, generative models, and graph representation learning. Research project on generative and representation learning for multimodal graph data, supervised by F. Malliaros & D. Malitesta (Inria OPIS), targeting publication.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="mono eyebrow">Apr – Sept 2025</span>
+              <span class="mono" style="color:var(--muted);">Internship · Toulouse, France</span>
+            </div>
+            <div>
+              <h3>Airbus</h3>
+              <p><strong>Data Scientist Intern</strong> Developed a performance monitoring cockpit with predictive ML models and advanced analytics within Skywise. Applied NLP methods (Sentence Transformers, topic modeling, clustering) for root-cause analysis on textual reports. Built interpretable dashboards and ETL pipelines for KPI tracking and anomaly detection.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="mono eyebrow">2023 – 2025</span>
+              <span class="mono" style="color:var(--muted);">Master · Toulouse, France</span>
+            </div>
+            <div>
+              <h3>Toulouse School of Economics <span style="font-weight:400;color:var(--muted)">· Université Toulouse Capitole</span></h3>
+              <p><strong>Master in Data Science · Graduated top of the class</strong> Research-oriented program combining machine learning, statistics, and computational modeling. Research project: statistical validation of numerical aerospace simulations against physical test data, in partnership with <strong>Airbus</strong> — developed a metric-driven framework integrating Bayesian bias correction, Wasserstein distance, KS test, and Geers' shape error to assess simulation reliability.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="mono eyebrow">Apr – Aug 2024</span>
+              <span class="mono" style="color:var(--muted);">Internship · Toulouse, France</span>
+            </div>
+            <div>
+              <h3>CGI</h3>
+              <p><strong>Data Engineer Intern</strong> Data transformation and visualization in the financial sector. Designed dashboards with MicroStrategy and automated reporting pipelines integrated with cloud data warehouses (Starburst, Denodo). Evaluated data virtualization solutions and supported migration toward scalable data platforms.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <span class="mono eyebrow">2020 – 2023</span>
+              <span class="mono" style="color:var(--muted);">Double Bachelor's · Toulouse, France</span>
+            </div>
+            <div>
+              <h3>Toulouse School of Economics <span style="font-weight:400;color:var(--muted)">· Université Toulouse Capitole</span></h3>
+              <p><strong>Double Bachelor's in Economics and Applied Mathematics (MIASHS)</strong> Highly selective dual-degree program. Strong quantitative foundations in microeconomics, macroeconomics, game theory, probability, statistics, optimization, and programming in Python and R.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="archive-group">
+          <h3>Technical skills</h3>
+          <p>Languages, frameworks, and tools used across my research and applied projects.</p>
+        </div>
+        <div class="stack">
+          <article>
+            <h3>Programming</h3>
+            <div class="skill-list">
+              <span class="tag">PYTHON</span>
+              <span class="tag">R</span>
+              <span class="tag">SQL</span>
+              <span class="tag">JAVA</span>
+              <span class="tag">PYSPARK</span>
+              <span class="tag">MATLAB</span>
+              <span class="tag">LATEX</span>
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">VBA</span>
+            </div>
+          </article>
+          <article>
+            <h3>ML / AI / NLP</h3>
+            <div class="skill-list">
+              <span class="tag">PYTORCH</span>
+              <span class="tag">HUGGING FACE</span>
+              <span class="tag">TRANSFORMERS</span>
+              <span class="tag">SCIKIT-LEARN</span>
+              <span class="tag">TENSORFLOW</span>
+              <span class="tag">KERAS</span>
+              <span class="tag">NETWORKX</span>
+              <span class="tag">NLTK</span>
+              <span class="tag">SPACY</span>
+              <span class="tag">OPTUNA</span>
+              <span class="tag">WANDB</span>
+              <span class="tag">MESA</span>
+            </div>
+          </article>
+          <article>
+            <h3>Data, cloud & tools</h3>
+            <div class="skill-list">
+              <span class="tag">GIT / GITHUB</span>
+              <span class="tag">GCP</span>
+              <span class="tag">BIGQUERY</span>
+              <span class="tag">VERTEX AI</span>
+              <span class="tag">AWS</span>
+              <span class="tag">MONGODB</span>
+              <span class="tag">SQLITE</span>
+              <span class="tag">GUROBI</span>
+              <span class="tag">CUDA</span>
+              <span class="tag">DOCKER</span>
+              <span class="tag">JUPYTER</span>
+              <span class="tag">SKYWISE</span>
+            </div>
+          </article>
+          <article>
+            <h3>Game & simulation</h3>
+            <div class="skill-list">
+              <span class="tag">UNITY</span>
+              <span class="tag">GODOT</span>
+              <span class="tag">MINECRAFT FORGE</span>
+              <span class="tag">OPENAI GYM</span>
+              <span class="tag">GYMNASIUM</span>
+            </div>
+          </article>
+          <article>
+            <h3>Research areas</h3>
+            <div class="skill-list">
+              <span class="tag">REINFORCEMENT LEARNING</span>
+              <span class="tag">LLM AGENTS</span>
+              <span class="tag">MULTI-AGENT SYSTEMS</span>
+              <span class="tag">GENERATIVE MODELS</span>
+              <span class="tag">GRAPH NEURAL NETWORKS</span>
+              <span class="tag">XAI</span>
+              <span class="tag">NLP</span>
+              <span class="tag">SYMBOLIC REGRESSION</span>
+              <span class="tag">DIFFUSION MODELS</span>
+            </div>
+          </article>
+          <article>
+            <h3>Languages</h3>
+            <div class="skill-list">
+              <span class="tag">FRENCH — NATIVE</span>
+              <span class="tag">ENGLISH — FLUENT</span>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="space-y-3">
-        <a href="mailto:meriemjelassi06@gmail.com?subject=Contact%20via%20Portfolio"
-           class="btn-primary w-full text-center inline-block">Email me</a>
+    <section id="archive">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Project archive</h2>
+          <p>
+            The selected research above communicates my main scientific direction. This archive preserves the broader
+            body of applied work through which I developed my engineering range and empirical judgment.
+          </p>
+        </div>
+        <div class="archive-group">
+          <h3>Hackathons & competitions</h3>
+          <p>Fast-paced collaborative work under real-world time and data constraints.</p>
+        </div>
+        <article class="hackathon-card">
+          <div>
+            <span class="mono eyebrow">October 2025 · 24-hour challenge</span>
+            <div class="tags"><span class="tag">AUDIO AI</span><span class="tag">CLIMATE</span><span class="tag">PYTORCH</span></div>
+          </div>
+          <div>
+            <h3>Birds With Sunglasses – Climate & Sound AI Hackathon</h3>
+            <p>Designed an audio-event detection model to identify European bee-eater calls in noisy Kenyan park recordings, supporting research on climate change and migration timing.</p>
+            <p class="finding"><strong>Approach:</strong> spectrogram-based CNN, time masking, noise injection, recall-weighted evaluation, and interval-merging post-processing.</p>
+            <p><strong>Outcome:</strong> delivered a complete recall-oriented detection pipeline and timestamped JSON predictions within the 24-hour challenge.</p>
+          </div>
+        </article>
+        <article class="hackathon-card">
+          <div>
+            <span class="mono eyebrow">November 2025 · 48-hour challenge</span>
+            <div class="tags"><span class="tag">LLM</span><span class="tag">GAME AI</span><span class="tag">JAVA</span></div>
+          </div>
+          <div>
+            <h3>RPGAI – Hack-Nation Global AI Hackathon × MIT Sloan AI Club</h3>
+            <p>Built an AI-powered NPC system inside Minecraft using Minecraft Forge as the game base. Connected the Gemini API to an in-game character, enabling players to hold real-time contextual conversations with a personality-driven NPC responding dynamically to game state and interaction history.</p>
+            <p class="finding"><strong>Approach:</strong> custom Forge mod, Gemini API integration, JSON context pipeline feeding player actions and world events to the LLM, lightweight character memory across sessions.</p>
+            <p><strong>Track:</strong> VC Big Bets – RPGAI. Hack-Nation × MIT Sloan AI Club, Nov 8–9, 2025.</p>
+          </div>
+        </article>
+        <div class="archive-group">
+          <h3>Applied projects</h3>
+          <p>Coursework and independent implementations spanning AI, statistics, optimization, and data engineering.</p>
+        </div>
+        <div class="archive">
+          <article>
+            <span class="mono eyebrow">NLP · Ongoing</span>
+            <h3>Enhancing large language models with human feedback</h3>
+            <p>End-to-end reward-model and PPO pipeline using GPT-2 and Hugging Face TRL.</p>
+            <p class="result"><strong>Result:</strong> reward-model validation accuracy improved from 55.6% to 62.6%.</p>
+            <a href="https://github.com/MeryyJ/ML-Project---RLHF/blob/main/ML%20Project%20-%20RLHF%20.ipynb" target="_blank" rel="noopener">View code ↗</a>
+          </article>
+          <article>
+            <span class="mono eyebrow">NLP · 2026</span>
+            <h3>Aspect-based opinion extraction from French reviews</h3>
+            <p>Fine-tuned ModernCamemBERT with aspect-conditioned natural-language prompts.</p>
+            <p class="result"><strong>Result:</strong> 86.56% macro accuracy on the development set.</p>
+          </article>
+          <article>
+            <span class="mono eyebrow">Game AI · 2025</span>
+            <h3>Vampires vs Werewolves autonomous agent</h3>
+            <p>Strategic game-playing agent combining search, Monte Carlo heuristics, and real-time socket communication.</p>
+            <p class="result"><strong>Constraint:</strong> designed for sub-two-second decisions per turn.</p>
+          </article>
+          <article>
+            <span class="mono eyebrow">Reinforcement learning · 2026</span>
+            <h3>Monte Carlo control vs. Sarsa(λ)</h3>
+            <p>Comparative study of model-free control methods on the Text Flappy Bird environment.</p>
+            <a href="https://colab.research.google.com/drive/17_Zj_J1x6dpvYL29vusImuEL4cL9YfrK?usp=sharing" target="_blank" rel="noopener">View notebook ↗</a>
+          </article>
+          <article>
+            <span class="mono eyebrow">Multi-agent systems · 2026</span>
+            <h3>Radioactive waste collection simulation</h3>
+            <p>Multi-agent simulation studying coordination and task allocation in a constrained environment.</p>
+          </article>
+          <article>
+            <span class="mono eyebrow">Operations research · 2025</span>
+            <h3>Pfizer sales territory optimization</h3>
+            <p>Multi-objective linear optimization balancing travel distance, workload fairness, and territory disruption.</p>
+            <p class="result"><strong>Method:</strong> Gurobi and ε-constraint Pareto-front exploration.</p>
+          </article>
+          <article>
+            <span class="mono eyebrow">Graph mining · NLP</span>
+            <h3>Web mining for crisis event analysis</h3>
+            <p>Graph, NLP, retrieval, and prediction pipeline built on the TREC Incident Streams dataset.</p>
+            <p class="result"><strong>Result:</strong> approximately 0.86 F1 for tweet-priority prediction.</p>
+            <a href="https://github.com/MeryyJ/Web-Mining-Crisis-Events" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+          <article>
+            <span class="mono eyebrow">Data engineering · SQL</span>
+            <h3>Reddit database and web mining</h3>
+            <p>Normalized and indexed a one-gigabyte AskReddit dataset containing more than four million comments.</p>
+            <a href="https://github.com/MeryyJ/Reddit-Database-Web-Mining" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+          <article>
+            <span class="mono eyebrow">Cloud ML · GCP</span>
+            <h3>Predicting car prices with cloud computing</h3>
+            <p>End-to-end Vertex AI, BigQuery, XGBoost, SHAP, and Looker Studio workflow.</p>
+            <p class="result"><strong>Result:</strong> best model reached R² = 0.95.</p>
+            <a href="https://github.com/MeryyJ/New-York-Car-Prices" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+          <article>
+            <span class="mono eyebrow">Machine learning · Regression</span>
+            <h3>Advanced regression on Ames Housing</h3>
+            <p>Feature engineering, regularization, ensemble methods, and comparative model evaluation.</p>
+            <a href="https://github.com/MeryyJ/ML-Project---Ames-Housing" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+          <article>
+            <span class="mono eyebrow">Machine learning · Classification</span>
+            <h3>Customer churn prediction</h3>
+            <p>Exploratory analysis, feature engineering, decision trees, and random forests for telecom churn.</p>
+            <a href="https://github.com/MeryyJ/TSE-Telecom-Churn" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+          <article>
+            <span class="mono eyebrow">Financial ML · Risk</span>
+            <h3>Corporate bankruptcy scoring model</h3>
+            <p>Implemented Altman and Merton models alongside LASSO and gradient-boosted trees on WRDS data.</p>
+            <p class="result"><strong>Result:</strong> approximately 0.91 test AUC.</p>
+            <a href="https://github.com/MeryyJ/Scoring-Model" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+          <article>
+            <span class="mono eyebrow">Deep learning · PyTorch</span>
+            <h3>PyTorch for deep learning</h3>
+            <p>Implemented optimizers and trained a regularized VGG-style CNN on Fashion-MNIST.</p>
+            <p class="result"><strong>Result:</strong> approximately 79% test accuracy.</p>
+            <a href="https://github.com/MeryyJ/Project---PyTorch-for-Deep-Learning/blob/main/Copie_de_projet_notebook.ipynb" target="_blank" rel="noopener">View notebook ↗</a>
+          </article>
+          <article>
+            <span class="mono eyebrow">Statistics · Time series</span>
+            <h3>Functional data analysis of Walmart sales</h3>
+            <p>B-spline smoothing, temporal registration, functional PCA, and clustering of weekly sales.</p>
+            <p class="result"><strong>Result:</strong> first functional principal component explained 83.4% of variance.</p>
+            <a href="https://github.com/MeryyJ/Walmart-FDA-Project" target="_blank" rel="noopener">View repository ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <a href="https://www.linkedin.com/in/meriem-jelassi/"
-           target="_blank" rel="noopener noreferrer"
-           class="btn-secondary w-full text-center inline-block">Message on LinkedIn</a>
-       </div>
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <div class="mono eyebrow">Research collaborations · PhD opportunities</div>
+        <h2>Let’s investigate hard problems together.</h2>
+        <p>I welcome conversations with researchers working on intelligent agents, reinforcement learning, LLM planning and reasoning, and multi-agent systems.</p>
+        <div class="actions">
+          <a class="button primary" href="mailto:meriemjelassi06@gmail.com?subject=Research%20opportunity">meriemjelassi06@gmail.com ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-       <p class="text-xs text-gray-500 mt-4">
-         Prefer a call? Add a note in your email and we’ll schedule it.
-       </p>
-     </div>
-
-
-     <!--
-     <div class="card">
-      <h3 class="text-2xl font-semibold text-gray-800 mb-6">Send a Message</h3>
-      <form class="space-y-6" onsubmit="handleContactForm(event)">
-       <div><label for="contact-name" class="block text-sm font-medium text-gray-700 mb-2">Name</label> <input type="text" id="contact-name" name="name" class="form-input" required>
-       </div>
-       <div><label for="contact-email-input" class="block text-sm font-medium text-gray-700 mb-2">Email</label> <input type="email" id="contact-email-input" name="email" class="form-input" required>
-       </div>
-       <div><label for="contact-subject" class="block text-sm font-medium text-gray-700 mb-2">Subject</label> <select id="contact-subject" name="subject" class="form-input" required> <option value="">Select a topic</option> <option value="research">Research Collaboration</option> <option value="internship">Internship Opportunity</option> <option value="project">Project Discussion</option> <option value="other">Other</option> </select>
-       </div>
-       <div><label for="contact-message" class="block text-sm font-medium text-gray-700 mb-2">Message</label> <textarea id="contact-message" name="message" rows="4" class="form-input" required></textarea>
-       </div><button type="submit" class="btn-primary w-full">Send Message</button>
-      </form>
-      <div id="contact-form-message" class="mt-4 p-4 rounded-lg hidden"></div>
-     </div>
-     -->
-    </div>
-   </div>
-   
-  </section><!-- Footer -->
-  <footer class="py-12 border-t border-gray-200">
-   <div class="max-w-6xl mx-auto px-6 text-center">
-    <p class="text-gray-600">© 2024 <span id="footer-name" class="font-semibold text-gray-800">Portfolio Meriem Jelassi</span>. Applied AI Research.</p>
-    <p class="text-gray-500 mt-2">Advancing the frontiers of artificial intelligence</p>
-   </div>
+  <footer>
+    <div class="wrap"><span>© 2026 Meriem Jelassi</span><span>Intelligent agents · AI research</span></div>
   </footer>
   <script>
-        // Configuration object
-        const defaultConfig = {
-            full_name: "Meriem",
-            tagline: "Applied AI research with precision and creativity",
-            bio_text: "MSc AI @ CentraleSupélec; background in Data Science/Econometrics @ TSE; interests: NLP, Generative Modeling, Graph Learning.",
-            email: "meriemjelassi06@gmail.com",
-            linkedin: "https://www.linkedin.com/in/meriem-jelassi/",
-            github: "https://github.com/meryyj",
-            background_color: "#0F172A",
-            surface_color: "#1E293B", 
-            text_color: "#CBD5E1",
-            primary_action_color: "#06B6D4",
-            secondary_action_color: "#94A3B8"
-        };
+    const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const sections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
 
-        // Mobile menu toggle
-        function toggleMobileMenu() {
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenu.classList.toggle('hidden');
-        }
+    const updateActiveLink = () => {
+      const marker = window.scrollY + 150;
+      let activeId = sections[0]?.id;
 
-        /*
-        // Contact form handler
-        function handleContactForm(event) {
-            event.preventDefault();
-            const messageDiv = document.getElementById('contact-form-message');
-            messageDiv.className = 'mt-4 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800';
-            messageDiv.textContent = 'Thank you for your message! I\'ll get back to you within 24 hours.';
-            messageDiv.classList.remove('hidden');
-            event.target.reset();
-            
-            setTimeout(() => {
-                messageDiv.classList.add('hidden');
-            }, 5000);
-        }
-        */
+      sections.forEach(section => {
+        if (section.offsetTop <= marker) activeId = section.id;
+      });
 
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    document.getElementById('mobile-menu').classList.add('hidden');
-                }
-            });
-        });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+      });
+    };
 
-        // Active navigation highlighting
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section[id]');
-            const navLinks = document.querySelectorAll('.nav-link');
-            
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                if (window.pageYOffset >= sectionTop) {
-                    current = section.getAttribute('id');
-                }
-            });
-            
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
-
-        // Element SDK implementation
-        async function onConfigChange(config) {
-            // Update all text content
-            document.getElementById('nav-name').textContent = config.full_name || defaultConfig.full_name;
-            document.getElementById('hero-name').textContent = config.full_name || defaultConfig.full_name;
-            document.getElementById('hero-tagline').textContent = config.tagline || defaultConfig.tagline;
-            document.getElementById('hero-bio').textContent = config.bio_text || defaultConfig.bio_text;
-            document.getElementById('contact-email-display').textContent = config.email || defaultConfig.email;
-            document.getElementById('contact-linkedin-display').textContent = config.linkedin || defaultConfig.linkedin;
-            document.getElementById('contact-github-display').textContent = config.github || defaultConfig.github;
-            document.getElementById('footer-name').textContent = config.full_name || defaultConfig.full_name;
-
-            // Update links
-            const email = config.email || defaultConfig.email;
-            const linkedin = config.linkedin || defaultConfig.linkedin;
-            const github = config.github || defaultConfig.github;
-            
-            document.getElementById('email-link').href = `mailto:${email}`;
-            document.getElementById('linkedin-link').href = linkedin.startsWith('http') ? linkedin : `https://${linkedin}`;
-            document.getElementById('github-link').href = github.startsWith('http') ? github : `https://${github}`;
-
-            // Update colors
-            const backgroundColor = config.background_color || defaultConfig.background_color;
-            const surfaceColor = config.surface_color || defaultConfig.surface_color;
-            const textColor = config.text_color || defaultConfig.text_color;
-            const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
-            const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
-
-            // Apply background color
-            document.body.style.backgroundColor = backgroundColor;
-            
-            // Apply surface color to cards
-            const cards = document.querySelectorAll('.card');
-            cards.forEach(card => {
-                card.style.backgroundColor = surfaceColor;
-            });
-
-            // Apply text color
-            document.body.style.color = textColor;
-
-            // Apply primary action color to buttons
-            const primaryButtons = document.querySelectorAll('.btn-primary');
-            primaryButtons.forEach(btn => {
-                btn.style.backgroundColor = primaryActionColor;
-            });
-
-            // Apply secondary action color to accents
-            const accentElements = document.querySelectorAll('.accent-text, .timeline-dot');
-            accentElements.forEach(el => {
-                el.style.color = secondaryActionColor;
-            });
-            
-            const timelineDots = document.querySelectorAll('.timeline-dot');
-            timelineDots.forEach(dot => {
-                dot.style.backgroundColor = secondaryActionColor;
-            });
-        }
-
-        function mapToCapabilities(config) {
-            return {
-                recolorables: [
-                    {
-                        get: () => config.background_color || defaultConfig.background_color,
-                        set: (value) => {
-                            if (window.elementSdk) {
-                                window.elementSdk.setConfig({ background_color: value });
-                            }
-                        }
-                    },
-                    {
-                        get: () => config.surface_color || defaultConfig.surface_color,
-                        set: (value) => {
-                            if (window.elementSdk) {
-                                window.elementSdk.setConfig({ surface_color: value });
-                            }
-                        }
-                    },
-                    {
-                        get: () => config.text_color || defaultConfig.text_color,
-                        set: (value) => {
-                            if (window.elementSdk) {
-                                window.elementSdk.setConfig({ text_color: value });
-                            }
-                        }
-                    },
-                    {
-                        get: () => config.primary_action_color || defaultConfig.primary_action_color,
-                        set: (value) => {
-                            if (window.elementSdk) {
-                                window.elementSdk.setConfig({ primary_action_color: value });
-                            }
-                        }
-                    },
-                    {
-                        get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
-                        set: (value) => {
-                            if (window.elementSdk) {
-                                window.elementSdk.setConfig({ secondary_action_color: value });
-                            }
-                        }
-                    }
-                ],
-                borderables: [],
-                fontEditable: undefined,
-                fontSizeable: undefined
-            };
-        }
-
-        function mapToEditPanelValues(config) {
-            return new Map([
-                ["full_name", config.full_name || defaultConfig.full_name],
-                ["tagline", config.tagline || defaultConfig.tagline],
-                ["bio_text", config.bio_text || defaultConfig.bio_text],
-                ["email", config.email || defaultConfig.email],
-                ["linkedin", config.linkedin || defaultConfig.linkedin],
-                ["github", config.github || defaultConfig.github]
-            ]);
-        }
-
-        // Scroll Animation Observer
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animated');
-                }
-            });
-        }, observerOptions);
-
-        // Skill bar animations
-        function animateSkillBars() {
-            const skillBars = document.querySelectorAll('.skill-progress');
-            skillBars.forEach(bar => {
-                const rect = bar.getBoundingClientRect();
-                if (rect.top < window.innerHeight && rect.bottom > 0) {
-                    const targetWidth = bar.style.width;
-                    bar.style.width = '0%';
-                    setTimeout(() => {
-                        bar.style.width = targetWidth;
-                    }, 200);
-                }
-            });
-        }
-
-        // Smooth reveal animations
-        function initRevealAnimations() {
-            const elements = document.querySelectorAll('.animate-on-scroll');
-            elements.forEach(element => {
-                observer.observe(element);
-            });
-        }
-
-        // Initialize features
-        function initFeatures() {
-            initRevealAnimations();
-            animateSkillBars();
-        }
-
-        // Initialize Element SDK and features
-        document.addEventListener('DOMContentLoaded', function() {
-            if (window.elementSdk) {
-                window.elementSdk.init({
-                    defaultConfig,
-                    onConfigChange,
-                    mapToCapabilities,
-                    mapToEditPanelValues
-                });
-            }
-            
-            // Initialize features
-            setTimeout(initFeatures, 300);
-        });
-    </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9962748bf407790a',t:'MTc2MTczODYyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+    window.addEventListener('scroll', updateActiveLink, { passive: true });
+    updateActiveLink();
+  </script>
+</body>
 </html>
